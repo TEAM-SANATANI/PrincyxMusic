@@ -1,0 +1,6 @@
+#!/bin/bash
+# Start health server only when the platform provides a PORT (Render web service / Railway)
+if [ -n "$PORT" ]; then
+  python3 health.py &
+fi
+exec python3 -m VanshikaMusic

@@ -1,0 +1,50 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> select your repo.
+# Free "web" plan works because health.py answers on $PORT, but Render sleeps
+# free web services after ~15 min without HTTP traffic -> ping the URL every
+# 5-10 min (UptimeRobot / cron-job.org).
+# For 24/7 without pinger: change `type: web` to `type: worker`, remove
+# `healthCheckPath`, and set `plan: starter` (paid).
+services:
+  - type: web
+    name: vanshika-music
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # ---- required ----
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: STRING_SESSION
+        sync: false
+      - key: MONGO_DB_URI
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: LOG_GROUP_ID
+        sync: false
+      # ---- song API / cache ----
+      - key: SHRUTI_API_KEY
+        sync: false
+      - key: SHRUTI_API_URL
+        value: https://api.shrutibots.in
+      - key: CACHE_CHANNEL
+        sync: false
+      # ---- optional ----
+      - key: STRING_SESSION2
+        sync: false
+      - key: SPOTIFY_CLIENT_ID
+        sync: false
+      - key: SPOTIFY_CLIENT_SECRET
+        sync: false
+      - key: START_IMG_URL
+        sync: false
+      - key: SUPPORT_CHANNEL
+        sync: false
+      - key: SUPPORT_GROUP
+        sync: false
